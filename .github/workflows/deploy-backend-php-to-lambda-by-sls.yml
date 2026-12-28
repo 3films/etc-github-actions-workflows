@@ -138,6 +138,8 @@ jobs:
       - name: Setup Node (use volta)
         if: inputs.serverless-use-npx
         uses: volta-cli/action@v3
+        with:
+          volta-version: 2.0.2
 
       # @see https://qiita.com/qualitia_cdev/items/407b0df9c0a0f0f45bbc
       - name: Cache node modules
