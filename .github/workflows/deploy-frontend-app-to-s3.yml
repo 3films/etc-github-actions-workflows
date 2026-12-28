@@ -59,9 +59,12 @@ jobs:
         shell: bash
 
     steps:
+      # @notice 本文は env で渡す (run に直接書くと、中の記号がシェルの命令として動く)
       - name: Set PR_BODY (for Slack)
         if: github.event_name == 'pull_request'
-        run: echo 'pr_body='$(echo "${{ github.event.pull_request.body }}" | tr -d "\r" | perl -pe 's/\n/\\n/g' | perl -pe 's/"/\\"/g') >> $GITHUB_ENV
+        env:
+          RAW_TEXT: ${{ github.event.pull_request.body }}
+        run: printf 'pr_body=%s\n' "$(printf '%s\n' "$RAW_TEXT" | tr -d '\r' | jq -Rrs 'tojson[1:-1]')" >> "$GITHUB_ENV"
         
       - name: Checkout
         uses: actions/checkout@v5
